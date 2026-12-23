@@ -60,7 +60,7 @@ with no custom visuals.
 
 ## Run it
 
-Tested with Python 3.13 on Windows. It takes about a minute.
+Tested with Python 3.13 on Windows and Linux. It takes about a minute.
 
 ```
 python -m venv .venv
