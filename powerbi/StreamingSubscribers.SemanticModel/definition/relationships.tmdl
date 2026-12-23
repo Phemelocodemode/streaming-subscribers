@@ -1,0 +1,7 @@
+relationship f08f4794-569c-5bab-87a8-b9056dac5978
+	fromColumn: Stay.'Joined for'
+	toColumn: Kinds.'Joined for'
+
+relationship 819c381c-bcb5-56bb-928a-e53164b008a4
+	fromColumn: Episodes.Series
+	toColumn: Shows.Series

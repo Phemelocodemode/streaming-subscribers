@@ -1,0 +1,17 @@
+table Shows
+	lineageTag: fb66e8cd-55ac-5bcc-9e99-f133b3a35927
+
+	column Series
+		dataType: string
+		isKey
+		lineageTag: 5cd8eaff-c8db-5d50-82e2-52f704a84449
+		summarizeBy: none
+		sourceColumn: Series
+
+	partition Shows = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"Series" = text], {{"Braai Wars"}, {"Cold Harbour"}, {"Flip My Shack"}, {"Goldfields"}, {"Karoo Secrets"}, {"Love on the N1"}, {"Mama Thandi's House"}, {"Rocket Rusks"}, {"Station Twelve"}, {"The Lisbon Job"}, {"The Ninth Floor"}, {"Zuki the Meerkat"}})
+				in
+				    Source

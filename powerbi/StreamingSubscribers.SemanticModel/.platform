@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "StreamingSubscribers"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "9ff9f8c2-7ee3-592e-8c22-daf42719400f"
+  }
+}

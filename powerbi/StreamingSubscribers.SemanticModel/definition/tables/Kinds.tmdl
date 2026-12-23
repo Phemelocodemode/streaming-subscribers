@@ -1,0 +1,17 @@
+table Kinds
+	lineageTag: 8333680d-c990-5687-8e4c-3344a4e6c332
+
+	column 'Joined for'
+		dataType: string
+		isKey
+		lineageTag: df3fcd07-5667-509d-8103-6e4dcf56d639
+		summarizeBy: none
+		sourceColumn: Joined for
+
+	partition Kinds = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"Joined for" = text], {{"Football"}, {"Local drama"}, {"Reality"}, {"Movies"}, {"Kids"}, {"Foreign series"}})
+				in
+				    Source

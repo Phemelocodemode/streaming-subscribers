@@ -1,0 +1,61 @@
+table Episodes
+	lineageTag: 19562116-cecd-5403-aec7-eb8043a7ae8d
+
+	/// Of the people who watched this episode, the share that never watched the next one
+	measure 'Stop here' = MAX(Episodes[Stop rate])
+		formatString: 0%
+		lineageTag: 1ac77712-b23e-5ad7-b59d-b93e8946a8a5
+
+	measure 'Finish the series' = CALCULATE(MAX(Episodes[Reached share]), Episodes[Episode] = 10)
+		formatString: 0%
+		lineageTag: 060161f6-eeb2-5593-a8ce-b355c0a77bc2
+
+	measure 'Graphic: film' =
+			VAR _t = SELECTEDVALUE(Shows[Series], "Cold Harbour") VAR _x = FILTER(ALL(Episodes), Episodes[Series] = _t) VAR _w = MAXX(_x, Episodes[Stop rate]) VAR _we = MAXX(FILTER(_x, Episodes[Stop rate] = _w), Episodes[Episode]) VAR _n = MAXX(_x, Episodes[Started]) VAR _end = MAXX(FILTER(_x, Episodes[Episode] = 10), Episodes[Reached share])
+			VAR _frames = CONCATENATEX(_x, VAR _e = Episodes[Episode] VAR _p = 30 + MOD(_e - 1, 5) * 166 VAR _q = 150 + INT((_e - 1) / 5) * 160 VAR _h = INT(Episodes[Reached share] * 96) RETURN
+			 "<rect x='" & _p & "' y='" & _q & "' width='152' height='96' rx='4' fill='#FFF8EA'/><rect x='" & _p & "' y='" & (_q + 96 - _h) & "' width='152' height='" & _h & "' fill='" & IF(_e = _we && _w > 0.2, "#D21F3C", "#F0B429") & "'/><text x='" & (_p + 10) & "' y='" & (_q + 20) & "' font-family='Segoe UI' font-size='13' font-weight='700' fill='#2A1115'>Episode " & _e & "</text><text x='" & (_p + 76) & "' y='" & (_q + 72) & "' font-family='Impact,Arial Black' font-size='38' text-anchor='middle' fill='#2A1115'>" & FORMAT(Episodes[Reached share] * 100, "0", "en-US") & "</text>", "", Episodes[Episode], ASC)
+			VAR _svg = "<svg xmlns='http://www.w3.org/2000/svg' width='880' height='460' viewBox='0 0 880 460'>" & "<text x='30' y='48' font-family='Impact,Arial Black' font-size='34' font-weight='400' fill='#2A1115' text-anchor='start'>Where do people stop watching?</text>" & "<text x='30' y='76' font-family='Segoe UI,Arial' font-size='14' font-weight='400' fill='#76605A' text-anchor='start'>" & "Of 100 people who start " & _t & ", this many watch each episode. From " & FORMAT(_n, "#,0", "en-US") & " viewers" & "</text>" & "<rect x='10' y='124' width='850' height='148' fill='#2A1115'/><rect x='18' y='130' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='18' y='255' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='46' y='130' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='46' y='255' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='74' y='130' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='74' y='255' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='102' y='130' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='102' y='255' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='130' y='130' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='130' y='255' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='158' y='130' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='158' y='255' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='186' y='130' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='186' y='255' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='214' y='130' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='214' y='255' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='242' y='130' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='242' y='255' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='270' y='130' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='270' y='255' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='298' y='130' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='298' y='255' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='326' y='130' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='326' y='255' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='354' y='130' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='354' y='255' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='382' y='130' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='382' y='255' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='410' y='130' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='410' y='255' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='438' y='130' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='438' y='255' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='466' y='130' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='466' y='255' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='494' y='130' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='494' y='255' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='522' y='130' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='522' y='255' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='550' y='130' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='550' y='255' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='578' y='130' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='578' y='255' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='606' y='130' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='606' y='255' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='634' y='130' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='634' y='255' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='662' y='130' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='662' y='255' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='690' y='130' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='690' y='255' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='718' y='130' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='718' y='255' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='746' y='130' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='746' y='255' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='774' y='130' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='774' y='255' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='802' y='130' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='802' y='255' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='830' y='130' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='830' y='255' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='10' y='284' width='850' height='148' fill='#2A1115'/><rect x='18' y='290' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='18' y='415' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='46' y='290' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='46' y='415' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='74' y='290' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='74' y='415' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='102' y='290' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='102' y='415' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='130' y='290' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='130' y='415' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='158' y='290' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='158' y='415' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='186' y='290' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='186' y='415' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='214' y='290' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='214' y='415' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='242' y='290' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='242' y='415' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='270' y='290' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='270' y='415' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='298' y='290' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='298' y='415' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='326' y='290' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='326' y='415' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='354' y='290' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='354' y='415' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='382' y='290' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='382' y='415' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='410' y='290' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='410' y='415' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='438' y='290' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='438' y='415' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='466' y='290' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='466' y='415' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='494' y='290' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='494' y='415' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='522' y='290' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='522' y='415' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='550' y='290' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='550' y='415' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='578' y='290' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='578' y='415' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='606' y='290' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='606' y='415' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='634' y='290' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='634' y='415' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='662' y='290' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='662' y='415' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='690' y='290' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='690' y='415' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='718' y='290' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='718' y='415' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='746' y='290' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='746' y='415' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='774' y='290' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='774' y='415' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='802' y='290' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='802' y='415' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='830' y='290' width='14' height='11' rx='2' fill='#FFF8EA'/><rect x='830' y='415' width='14' height='11' rx='2' fill='#FFF8EA'/>" & _frames & "<text x='30' y='454' font-family='Segoe UI,Arial' font-size='16' font-weight='700' fill='#D21F3C' text-anchor='start'>" & IF(_w > 0.2, "Episode " & _we & " is the problem: " & FORMAT(_w, "0%", "en-US") & " of the people who watch it never come back.", "No bad episode here. About " & FORMAT(_end * 100, "0", "en-US") & " of 100 finish it, which is normal.") & "</text>" & "</svg>"
+			RETURN "data:image/svg+xml;utf8," & SUBSTITUTE(SUBSTITUTE(_svg, "%", "%25"), "#", "%23")
+		displayFolder: Graphics
+		lineageTag: cf1d8ba2-e489-5caa-82e9-9050fb657024
+		dataCategory: ImageUrl
+
+	column Series
+		dataType: string
+		lineageTag: 62bee17e-7b8d-5559-acad-175ccc7ed7c0
+		summarizeBy: none
+		sourceColumn: title
+
+	column Episode
+		dataType: int64
+		lineageTag: e9aa2d05-ef81-5472-aba9-1f9444ca88a0
+		summarizeBy: none
+		sourceColumn: episode
+
+	column Started
+		dataType: int64
+		lineageTag: 1c3633fa-1017-5170-9132-f3efb23eb892
+		summarizeBy: none
+		sourceColumn: started
+
+	column 'Reached share'
+		dataType: double
+		isHidden
+		lineageTag: 93313a12-558a-5434-8de6-9e547891acae
+		summarizeBy: none
+		sourceColumn: reached_share
+
+	column 'Stop rate'
+		dataType: double
+		isHidden
+		lineageTag: 87889e4d-00f9-5682-863c-4a9bd0613272
+		summarizeBy: none
+		sourceColumn: stop_rate
+
+	partition Episodes = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\episodes.parquet"))
+				in
+				    Source

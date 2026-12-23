@@ -1,0 +1,4 @@
+expression DataFolder = "C:\streaming-subscribers\data\report" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 64cacc7e-8f78-5f25-b939-798971c03f2b
+
+	annotation PBI_ResultType = Text

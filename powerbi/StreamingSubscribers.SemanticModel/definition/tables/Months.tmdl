@@ -1,0 +1,17 @@
+table Months
+	lineageTag: c6adf4eb-89b1-5423-b47a-315c1e76bdda
+
+	column Month
+		dataType: int64
+		isKey
+		lineageTag: 201ba202-6304-59f1-8cad-7a8198601ecd
+		summarizeBy: none
+		sourceColumn: Month
+
+	partition Months = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Month = Int64.Type], {{1}, {2}, {3}, {4}, {5}, {6}})
+				in
+				    Source

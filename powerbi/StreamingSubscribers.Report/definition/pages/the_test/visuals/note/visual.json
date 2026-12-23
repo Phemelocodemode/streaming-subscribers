@@ -1,0 +1,98 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "note",
+  "position": {
+    "x": 894,
+    "y": 80,
+    "z": 17000,
+    "height": 350,
+    "width": 362,
+    "tabOrder": 17000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "How the first report got it wrong",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#2A1115",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "The groups were split 50/50, but the new page had 1,618 people fewer in the report. That's no accident: a coin would almost never land like that.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#76605A"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "The new page crashed on an old TV app. Those people were annoyed, and many cancelled. But their app never reported them, so they weren't counted.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#76605A"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "The server knows who was put in which group. Counting from that list brings them back.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#76605A"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
+  "pageOrder": [
+    "who_stays",
+    "where_they_stop",
+    "the_test"
+  ],
+  "activePageName": "who_stays"
+}

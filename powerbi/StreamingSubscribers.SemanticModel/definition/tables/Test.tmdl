@@ -1,0 +1,59 @@
+table Test
+	lineageTag: 8c9e188b-8888-5251-8ec3-42312975120f
+
+	measure 'Old page' = CALCULATE(DIVIDE(SUM(Test[Cancelled]), SUM(Test[People])), Test[Counted] = "Everyone in the test", Test[Version] = "old")
+		formatString: 0.0%
+		lineageTag: 66470913-01eb-5aa1-943a-40eb5382f2dd
+
+	measure 'New page' = CALCULATE(DIVIDE(SUM(Test[Cancelled]), SUM(Test[People])), Test[Counted] = "Everyone in the test", Test[Version] = "new")
+		formatString: 0.0%
+		lineageTag: 1ef04a04-1695-5618-886d-94ed49b84322
+
+	/// Below zero means that fewer people cancelled with the new page
+	measure 'Change in points' = ([New page] - [Old page]) * 100
+		formatString: +0.0;-0.0;0.0
+		lineageTag: 98e27aff-c7b0-53cd-a910-fb79977a4608
+
+	column Counted
+		dataType: string
+		lineageTag: c7a80c14-5d95-57c8-b699-9da7014af7ff
+		summarizeBy: none
+		sourceColumn: counted
+
+	column 'Split by'
+		dataType: string
+		lineageTag: c825650f-aa8a-5ce8-b512-11c6f8e9b133
+		summarizeBy: none
+		sourceColumn: split
+
+	column Who
+		dataType: string
+		lineageTag: 04bb4bee-f36e-5568-8ccc-82d815e504f1
+		summarizeBy: none
+		sourceColumn: who
+
+	column Version
+		dataType: string
+		lineageTag: baa4fa42-6aa2-58a2-88ee-1580ac539297
+		summarizeBy: none
+		sourceColumn: version
+
+	column People
+		dataType: int64
+		lineageTag: 3a4280a6-e206-5074-9a2c-061e1be34912
+		summarizeBy: none
+		sourceColumn: people
+
+	column Cancelled
+		dataType: int64
+		lineageTag: 02f6c386-b10e-5481-80c8-ed6e2129293d
+		summarizeBy: none
+		sourceColumn: cancelled
+
+	partition Test = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\test.parquet"))
+				in
+				    Source
