@@ -3,8 +3,7 @@
 A data lake on S3 and a Power BI report for a made-up South African streaming service: 45,000 customers and 1.7 million plays,
 January to November 2026. Built with Python, **AWS S3** (boto3), **DuckDB SQL**, Parquet and **Power BI**.
 
-**The data is synthetic.** `pipeline/world.py` invents every customer, show and play. No real service is involved. Built with AI
-assistance (Claude Code).
+**The data is synthetic.** `pipeline/world.py` invents every customer, show and play. No real service is involved.
 
 **It runs on a practice S3** ([moto](https://github.com/getmoto/moto)) on your own computer, so it's free and needs no AWS
 account. The code uses the same S3 calls as the real one, but it hasn't run on a real AWS account yet.
